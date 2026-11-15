@@ -1,11 +1,8 @@
 (() => {
   const themeButton = document.querySelector('.theme-toggle');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => document.documentElement.dataset.theme
-    ? document.documentElement.dataset.theme === 'dark' : prefersDark.matches;
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
   const updateThemeLabel = () => themeButton?.setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} theme`);
   updateThemeLabel();
-  prefersDark.addEventListener('change', updateThemeLabel);
   themeButton?.addEventListener('click', () => {
     const theme = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;

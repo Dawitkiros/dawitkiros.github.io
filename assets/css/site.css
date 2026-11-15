@@ -1,23 +1,13 @@
-/* Custom portfolio. All colors adapt to the saved or system theme. */
+/* Custom portfolio. Light by default, with a saved dark-mode option. */
 :root {
   color-scheme: light;
-  --bg: #f1efeb; --surface: #e8e4de; --text: #292624; --muted: #635d57;
-  --line: #d1cbc3; --accent: #704447; --accent-hover: #512f32;
-  --accent-soft: #e8dedb; --warm: #8a6b4f;
+  --bg: #ffffff; --surface: #f7f6f4; --text: #292624; --muted: #635d57;
+  --line: #e4dfda; --accent: #704447; --accent-hover: #512f32;
+  --accent-soft: #f4efed; --warm: #8a6b4f;
   --fl-color-1: #d74639; --fl-color-2: #129b7a; --fl-color-3: #2369e8;
   --fl-color-4: #c08b05; --fl-color-5: #8046d5; --fl-color-6: #e47524; --fl-color-7: #bd3c8b;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #242323; --surface: #2e2c2c; --text: #e9e4dd; --muted: #b7ada6;
-    --line: #46403d; --accent: #c4b08e; --accent-hover: #e0ceb0;
-    --accent-soft: #34302a; --warm: #c4b08e;
-    --fl-color-1: #ff786b; --fl-color-2: #3ad4a5; --fl-color-3: #75abff;
-    --fl-color-4: #f5d245; --fl-color-5: #bc92ff; --fl-color-6: #ffac65; --fl-color-7: #f383c5;
-  }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -59,10 +49,6 @@ h1, h2, h3 { line-height: 1.25; }
 .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-sun { display: block; }
 :root[data-theme="dark"] .icon-moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-sun { display: block; }
-  :root:not([data-theme="light"]) .icon-moon { display: none; }
-}
 
 /* Profile remains visible while the research column scrolls. */
 .site-layout { max-width: 1192px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 76px; padding: 48px 28px 0; }
@@ -87,22 +73,24 @@ main:focus { outline: none; }
 
 /* Intro and research overview. */
 .introduction { padding: 2px 0 34px; }
-.intro-top { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 26px; align-items: center; }
+.intro-top { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 34px; align-items: center; }
 .intro-lead { min-width: 0; }
-.introduction h1 { font: 28px/1.25 var(--serif); letter-spacing: -.5px; margin: 14px 0; }
+.intro-visual { display: grid; justify-items: center; gap: 18px; margin: 0; min-width: 0; }
+.intro-visual figcaption { text-align: center; }
+.introduction h1 { font: 23px/1.3 var(--serif); letter-spacing: -.35px; margin: 0; }
 .introduction h1 em { font-weight: normal; color: var(--accent); }
-.intro-copy { font-size: 19px; line-height: 1.55; max-width: 630px; letter-spacing: -.3px; }
+.intro-copy { font-size: 20px; line-height: 1.55; max-width: 630px; letter-spacing: -.3px; }
 .intro-context { font-size: 16px; line-height: 1.8; color: var(--muted); max-width: 650px; margin-top: 14px; }
 .intro-context a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .intro-actions { display: flex; flex-wrap: wrap; gap: 16px 25px; align-items: center; margin-top: 24px; }
 
 /* The seven-client illustration runs once and ends with one shared model color. */
-.fl-animation { position: relative; width: 100%; max-width: 260px; justify-self: end; }
+.fl-animation { position: relative; width: 100%; max-width: 250px; }
 .fl-scene { display: block; width: 100%; height: auto; overflow: visible; }
 .fl-wires line { stroke: var(--line); stroke-width: 1.1; }
 .fl-halo { fill: none; stroke: var(--text); stroke-width: 1.1; opacity: 0; }
 .is-selected > .fl-halo { opacity: .55; }
-.fl-core-cell { stroke: var(--line); stroke-width: .4; }
+.fl-core-cell { stroke: var(--muted); stroke-width: .45; }
 .fl-control { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 32px; height: 32px; padding: 6px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--muted); cursor: pointer; }
 .fl-control:hover { color: var(--accent); border-color: var(--accent); }
 .fl-control[hidden], .fl-control > svg { display: none; }
@@ -244,7 +232,7 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
   .main-nav { gap: 18px; }
   .header-inner { gap: 20px; }
   .profile-sidebar { top: 106px; }
-  .intro-top { grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; }
+  .intro-top { grid-template-columns: minmax(0, 1fr) 200px; gap: 24px; }
   .research-grid { gap: 14px; }
   .research-item + .research-item { padding-left: 14px; }
   .project-card { padding: 16px; }
@@ -274,8 +262,8 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
   .profile-links .icon { width: 11px; height: 11px; }
   .introduction { padding-bottom: 26px; }
   .introduction > .eyebrow { font-size: 11px; letter-spacing: 1.2px; }
-  .introduction h1 { font-size: 26px; letter-spacing: -.4px; margin: 14px 0; }
-  .intro-copy { font-size: 17px; max-width: 540px; }
+  .introduction h1 { font-size: 22px; }
+  .intro-copy { font-size: 19px; max-width: 540px; }
   .intro-context { font-size: 15px; line-height: 1.8; }
   .intro-actions { margin-top: 20px; }
   .research-section { padding: 18px; }
@@ -300,8 +288,10 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
   .contact-section { margin-top: 24px; padding: 23px; }
 }
 @media (max-width: 600px) {
-  .intro-top { grid-template-columns: 1fr; gap: 8px; }
-  .fl-animation { max-width: 200px; justify-self: center; }
+  .intro-top { grid-template-columns: 1fr; gap: 24px; }
+  .intro-visual { grid-template-columns: minmax(0, 180px) minmax(0, 1fr); align-items: center; gap: 24px; width: 100%; max-width: 360px; justify-self: center; }
+  .intro-visual figcaption { text-align: left; }
+  .fl-animation { max-width: 180px; }
 }
 @media (max-width: 440px) {
   .header-inner { padding: 0 18px; }
@@ -309,8 +299,10 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
   .main-nav { gap: 10px; }
   .main-nav a { font-size: 13px; }
   .header-actions { gap: 10px; }
-  .introduction h1 { font-size: 24px; }
-  .fl-animation { max-width: 180px; }
+  .introduction h1 { font-size: 20px; }
+  .intro-actions { column-gap: 14px; }
+  .intro-visual { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .fl-animation { max-width: 160px; }
   .research-section .section-note { display: none; }
   .research-grid { grid-template-columns: 1fr; gap: 12px; }
   .research-item { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 2px 12px; }

@@ -34,7 +34,9 @@ The GitHub Pages workflow builds and deploys on pushes to `main`.
 - `assets/css/site.css`: responsive layout and light/dark themes.
 - `assets/js/`: theme preference, archive filters, and current-section navigation.
 
-The design uses system fonts and local SVG icons. JavaScript is optional for reading and navigating the site; experience expands through native HTML details elements. Color preferences follow the system until a visitor selects a theme.
+The design uses system fonts and local SVG icons.
+JavaScript is optional for reading and navigating the site; experience expands through native HTML details elements.
+The default theme has a white background, and the theme toggle remembers an explicitly selected light or dark mode.
 
 Pages with `math: true` load pinned MathJax 3.2.2 from jsDelivr with a verified integrity hash; other pages do not load it.
 See the [MathJax loading documentation](https://docs.mathjax.org/en/v3.2/web/start.html).

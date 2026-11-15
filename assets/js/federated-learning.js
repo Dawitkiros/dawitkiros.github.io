@@ -9,7 +9,6 @@
   const server = root.querySelector('[data-fl-server]');
   const control = root.querySelector('.fl-control');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
   const center = { x: 160, y: 130 };
   const points = clients.map(client => ({ x: Number(client.dataset.x), y: Number(client.dataset.y) }));
   const selections = [[0, 2, 4], [1, 3, 5], [6, 0, 3], [1, 4, 6], [2, 4, 5]];
@@ -144,7 +143,6 @@
     render();
   });
   const refreshColors = () => { buildTimeline(); render(); };
-  darkScheme.addEventListener('change', refreshColors);
   new MutationObserver(refreshColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   buildTimeline();
