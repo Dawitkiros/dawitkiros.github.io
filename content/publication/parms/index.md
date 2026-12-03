@@ -3,6 +3,7 @@ title: "Enhancing Efficiency and Privacy in Federated Learning via Partial Model
 authors:
   - Dawit Kiros Redie
   - Reza Arablouei
+  - Anders Buvarp
   - Stefan Werner
 date: "2025-11-01T00:00:00Z"
 doi: ""
